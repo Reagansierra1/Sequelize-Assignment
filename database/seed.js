@@ -1,5 +1,5 @@
 // Import database and model
-
+const { db, Music } = require('./setup');
 // Seed data
 const sampleTracks = [
   {
@@ -101,3 +101,22 @@ const sampleTracks = [
 ];
 
 // Seed database with sample data
+async function seedDatabase() {
+    try {
+    		await db.authenticate();
+    		console.log('Connected to database for seeding.');
+    
+    		await Music.bulkCreate(sampleTracks);
+    		console.log('Sample books inserted successfully.');
+    
+    		const allTracks = await Music.findAll();
+    		console.log('Books in database:', allTracks.length);
+    
+            await db.close();
+      } catch (error) {
+            console.error('Error seeding database:',
+      error);
+      }
+}
+
+seedDatabase();
